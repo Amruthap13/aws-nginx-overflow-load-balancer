@@ -1,0 +1,24 @@
+global:
+  scrape_interval: 5s
+  evaluation_interval: 5s
+
+scrape_configs:
+  - job_name: prometheus
+    static_configs:
+      - targets: ["localhost:9090"]
+
+  - job_name: nodes
+    static_configs:
+      - targets: ["localhost:9100"]
+        labels:
+          vm: lb
+      - targets: ["APP1_PRIVATE_IP:9100"]
+        labels:
+          vm: app1
+      - targets: ["APP2_PRIVATE_IP:9100"]
+        labels:
+          vm: app2
+
+  - job_name: nginx
+    static_configs:
+      - targets: ["localhost:9113"]

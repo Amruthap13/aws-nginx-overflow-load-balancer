@@ -1,0 +1,16 @@
+# Secrets and credentials
+*.pem
+*.key
+.env
+alertmanager.yml
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Logs and local files
+*.log
+.DS_Store
+Thumbs.db
