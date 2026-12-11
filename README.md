@@ -1,3 +1,4 @@
+
 # AWS Nginx Load Balancer with Overflow Handling and Monitoring
 
 A hands-on AWS DevOps project implementing an Nginx-based load balancer with primary-server connection limits, backup-server overflow handling, and monitoring using Prometheus and Grafana.
@@ -14,7 +15,7 @@ Prometheus collects infrastructure and Nginx metrics, while Grafana provides das
 
 ## Architecture
 
-![AWS Nginx load balancer architecture](images/00-architecture.svg)
+![AWS Nginx load balancer architecture](images/architecture.png)
 
 ### Infrastructure
 
@@ -119,59 +120,67 @@ The Prometheus Alerts page was used to verify that the alert rules were loaded. 
 
 ## Implementation Screenshots
 
-### 1. AWS Infrastructure
+The screenshots below are stored in the repository's `images/` directory. The image links use URL-encoded filenames so that spaces and the en dash in the uploaded names work correctly on GitHub.
 
-![AWS EC2 instances](images/01-aws-ec2-instances.webp)
+### 1. AWS EC2 Infrastructure
 
-Three EC2 instances running in AWS.
+![AWS EC2 running instances](images/AWS%20EC2%20%E2%80%93%20Running%20Instances%20Overview.jpeg)
 
-### 2. Load Testing Setup
+Three EC2 instances running in AWS: the load balancer, primary application VM, and backup application VM.
 
-![ApacheBench installation](images/02-apachebench-installation.webp)
+### 2. Node Exporter Installation
 
-ApacheBench installation and preparation for HTTP load testing.
+![Node Exporter installation on application VM](images/node-exporter-installation.jpeg)
 
-### 3. Load Test Results
+Terminal output showing installation of the Node Exporter package and its systemd service on an application VM.
 
-![ApacheBench load test results](images/03-apachebench-load-test-results.webp)
+### 3. Initial ApacheBench Load Test
 
-Benchmark output and Nginx upstream request distribution.
+![ApacheBench initial load testing results](images/ApacheBench%20%E2%80%93%20Initial%20Load%20Testing%20Results.jpeg)
 
-> The displayed benchmark reported failed requests due to response-length mismatches. This result is retained as observed rather than presented as a fully successful benchmark.
+Initial ApacheBench run used to generate concurrent HTTP requests against the Nginx load balancer.
 
-### 4. Prometheus Targets
+### 4. ApacheBench Load Test and Nginx Upstream Distribution
 
-![Prometheus targets](images/04-prometheus-targets.webp)
+![ApacheBench load test and Nginx upstream distribution](images/ApacheBench%20%E2%80%93%20Load%20Testing%20and%20Nginx%20Upstream%20Distribution.jpeg)
 
-Prometheus scraping the Nginx exporter, application-server Node Exporters, load-balancer Node Exporter, and Prometheus itself. The screenshot shows the targets as UP.
+Benchmark output followed by counts from the Nginx access log, showing how requests were distributed between upstream application servers.
 
-### 5. Grafana Data Source
+> The benchmark output reports failed requests. Keep this result as observed; do not describe the benchmark as fully successful until the response-length mismatch has been investigated.
 
-![Grafana Prometheus data source](images/05-grafana-prometheus-datasource.webp)
+### 5. Prometheus Monitoring Targets
+
+![Prometheus monitoring targets and exporter health](images/Prometheus%20%E2%80%93%20Monitoring%20Targets%20and%20Exporter%20Health.jpeg)
+
+Prometheus targets page showing the Nginx exporter, Node Exporters, and Prometheus target as UP.
+
+### 6. Grafana Prometheus Data Source
+
+![Grafana Prometheus data source configuration](images/Grafana%20%E2%80%93%20Prometheus%20Data%20Source%20Configuration.jpeg)
 
 Prometheus configured as the Grafana data source.
 
-### 6. Application Connections — Initial Observation
+### 7. Grafana Initial Application Connections
 
-![Initial connections per application VM](images/06-grafana-connections-initial.webp)
+![Grafana initial connections per application VM](images/Grafana%20%E2%80%93%20Initial%20Connections%20per%20Application%20VM.jpeg)
 
-Per-VM TCP connection metrics visualised in Grafana.
+Baseline TCP connection metrics for the application VMs before the load-test activity shown in the later dashboard screenshot.
 
-### 7. Application Connections — During Load
+### 8. Grafana Active Connections at the Load Balancer
 
-![Connections per application VM under load](images/07-grafana-connections-under-load.webp)
+![Grafana active connections at load balancer](images/Grafana%20%E2%80%93%20Active%20Connections%20at%20Load%20Balancer.jpeg)
 
-Changes in connection metrics for the primary and backup application servers during load generation.
+Active Nginx connection metrics displayed in Grafana.
 
-### 8. Nginx Active Connections
+### 9. Grafana Application Connections During Load Testing
 
-![Active connections at the load balancer](images/08-grafana-active-connections.webp)
+![Grafana connections per application VM during load testing](images/Grafana%20%E2%80%93%20Connections%20per%20Application%20VM%20During%20Load%20Testing.jpeg)
 
-Nginx active connection metrics displayed through Grafana.
+Connection metrics for the primary and backup application VMs while concurrent requests are being generated.
 
-### 9. Prometheus Alert Rules
+### 10. Prometheus Alert Rules
 
-![Prometheus alert rules](images/09-prometheus-alert-rules.webp)
+![Prometheus alert rules configuration](images/Prometheus%20%E2%80%93%20Alert%20Rules%20Configuration.jpeg)
 
 Configured alert rules visible in the Prometheus interface. All three rules were inactive at the time of the screenshot.
 
@@ -210,19 +219,18 @@ Configured alert rules visible in the Prometheus interface. All three rules were
 ```text
 aws-nginx-overflow-load-balancer/
 ├── README.md
-├── LICENSE
-├── .gitignore
 ├── images/
-│   ├── 00-architecture.svg
-│   ├── 01-aws-ec2-instances.webp
-│   ├── 02-apachebench-installation.webp
-│   ├── 03-apachebench-load-test-results.webp
-│   ├── 04-prometheus-targets.webp
-│   ├── 05-grafana-prometheus-datasource.webp
-│   ├── 06-grafana-connections-initial.webp
-│   ├── 07-grafana-connections-under-load.webp
-│   ├── 08-grafana-active-connections.webp
-│   └── 09-prometheus-alert-rules.webp
+│   ├── architecture.png
+│   ├── AWS EC2 – Running Instances Overview.jpeg
+│   ├── node-exporter-installation.jpeg
+│   ├── ApacheBench – Initial Load Testing Results.jpeg
+│   ├── ApacheBench – Load Testing and Nginx Upstream Distribution.jpeg
+│   ├── Prometheus – Monitoring Targets and Exporter Health.jpeg
+│   ├── Grafana – Prometheus Data Source Configuration.jpeg
+│   ├── Grafana – Initial Connections per Application VM.jpeg
+│   ├── Grafana – Active Connections at Load Balancer.jpeg
+│   ├── Grafana – Connections per Application VM During Load Testing.jpeg
+│   └── Prometheus – Alert Rules Configuration.jpeg
 └── documentation/
     ├── implementation-guide.md
     └── configuration/

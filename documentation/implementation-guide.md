@@ -1,3 +1,4 @@
+
 # Implementation Guide
 
 This guide documents the manual implementation procedure for the AWS Nginx load balancer and monitoring project.
@@ -281,3 +282,39 @@ The following tests remain outside the completed implementation:
 - Stopping the primary application server to verify automatic failover.
 - Verifying Alertmanager email delivery.
 - Resolving the response-length failures reported by the benchmark.
+
+## Screenshot Evidence
+
+The implementation screenshots are stored in the repository-level `images/` folder. These links are relative to this guide in `documentation/`.
+
+### AWS Infrastructure
+
+![AWS EC2 running instances](../images/AWS%20EC2%20%E2%80%93%20Running%20Instances%20Overview.jpeg)
+
+### Node Exporter Installation
+
+![Node Exporter installation](../images/node-exporter-installation.jpeg)
+
+### ApacheBench Load Testing
+
+![ApacheBench initial load testing results](../images/ApacheBench%20%E2%80%93%20Initial%20Load%20Testing%20Results.jpeg)
+
+![ApacheBench load test and Nginx upstream distribution](../images/ApacheBench%20%E2%80%93%20Load%20Testing%20and%20Nginx%20Upstream%20Distribution.jpeg)
+
+The captured benchmark reports failed requests; investigate the response-length mismatch before treating the benchmark as a clean pass.
+
+### Prometheus Monitoring
+
+![Prometheus monitoring targets and exporter health](../images/Prometheus%20%E2%80%93%20Monitoring%20Targets%20and%20Exporter%20Health.jpeg)
+
+![Prometheus alert rules configuration](../images/Prometheus%20%E2%80%93%20Alert%20Rules%20Configuration.jpeg)
+
+### Grafana Monitoring
+
+![Grafana Prometheus data source configuration](../images/Grafana%20%E2%80%93%20Prometheus%20Data%20Source%20Configuration.jpeg)
+
+![Grafana initial connections per application VM](../images/Grafana%20%E2%80%93%20Initial%20Connections%20per%20Application%20VM.jpeg)
+
+![Grafana active connections at load balancer](../images/Grafana%20%E2%80%93%20Active%20Connections%20at%20Load%20Balancer.jpeg)
+
+![Grafana connections per application VM during load testing](../images/Grafana%20%E2%80%93%20Connections%20per%20Application%20VM%20During%20Load%20Testing.jpeg)
